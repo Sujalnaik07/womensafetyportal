@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Support - Women Safety Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #e91e63;
+            color: white;
+            padding: 8px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .top-bar-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            border-left: 1px solid white;
+            padding-left: 15px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.2);
+            border-bottom: 3px solid #ff69b4;
+        }
+
+        .header-title {
+            text-align: center;
+            width: 100%;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            color: #c2185b;
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            font-size: 16px;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        /* Back Arrow */
+        .back-arrow {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: #e91e63;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .back-arrow:hover {
+            background: #c2185b;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.6);
+        }
+
+        .back-arrow:active {
+            transform: scale(0.95);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.2);
+            border: 3px solid #ff69b4;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #c2185b;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .info-box p {
+            color: #c2185b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #e91e63;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff69b4;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #c2185b;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #ff1744;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff69b4;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #e91e63;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+        }
+
+        .story-textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        /* Radio Buttons for NGOs */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .radio-option:hover {
+            background: #fce4ec;
+            transform: translateX(5px);
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            margin-top: 5px;
+            cursor: pointer;
+            accent-color: #e91e63;
+            flex-shrink: 0;
+        }
+
+        .ngo-info {
+            flex: 1;
+        }
+
+        .ngo-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #c2185b;
+            margin-bottom: 5px;
+        }
+
+        .ngo-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .radio-option input[type="radio"]:checked ~ .ngo-info .ngo-name {
+            color: #e91e63;
+        }
+
+        .radio-option input[type="radio"]:checked {
+            background: #e91e63;
+        }
+
+        /* File Upload */
+        .file-upload-area {
+            border: 2px dashed #ff69b4;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background: #fce4ec;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-area:hover {
+            background: #f8bbd0;
+            border-color: #e91e63;
+        }
+
+        .file-upload-area input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #c2185b;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .upload-hint {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .file-preview {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #ff69b4;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            margin-bottom: 8px;
+            background: #fce4ec;
+            border-radius: 5px;
+        }
+
+        .file-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .file-name {
+            color: #c2185b;
+            font-weight: bold;
+        }
+
+        .remove-file {
+            background: #ff1744;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remove-file:hover {
+            background: #d50000;
+        }
+
+        /* Request Help Button */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .request-btn {
+            background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+            color: white;
+            border: none;
+            padding: 18px 70px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+            transition: all 0.3s;
+        }
+
+        .request-btn:hover {
+            background: linear-gradient(135deg, #c2185b 0%, #e91e63 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.5);
+        }
+
+        .request-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: #c2185b;
+            color: white;
+            padding: 20px 50px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #fce4ec;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .request-btn {
+                width: 100%;
+                padding: 15px 30px;
+            }
+
+            .back-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                top: 70px;
+                left: 10px;
+            }
+        }
+
+        /* Login Dropdown Styles */
+        .login-container {
+            position: relative;
+        }
+
+        .login-btn {
+            background: #ff1744;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #d50000;
+        }
+
+        .login-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(233, 30, 99, 0.3);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+            top: 100%;
+            border: 2px solid #ff69b4;
+        }
+
+        .login-dropdown-content a {
+            color: #c2185b;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            border-left: none;
+            padding-left: 16px;
+            margin-left: 0;
+        }
+
+        .login-dropdown-content a:hover {
+            background-color: #fce4ec;
+            color: #e91e63;
+            text-decoration: none;
+        }
+
+        .login-container:hover .login-dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Arrow -->
+    <a href="main_home_page3.html" class="back-arrow" title="Back to Home">
+        ←
+    </a>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">SKIP TO MAIN | SCREEN READER | </div>
+        <div class="top-bar-links">
+            <div class="login-container">
+                <button class="login-btn">
+                    Login / Signup ▼
+                </button>
+                <div class="login-dropdown-content">
+                    <a href="#" class="user-login">👤 User Login</a>
+                    <a href="#" class="police-login">🛡️ Police Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">
+            <h1>NGO Support for Unresolved Cases</h1>
+            <p>Connect with Trusted NGOs - You Are Not Alone</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="success-message" id="successMessage">
+            ✓ Your request has been sent successfully! The NGO will contact you soon.
+        </div>
+
+        <h2 class="page-title">Request Help from NGOs</h2>
+        <p class="page-subtitle">
+            If your case is unresolved or you need additional support, our partner NGOs are here to help. 
+            Select an NGO, share your story, and provide any evidence you have. They will reach out to you with support and guidance.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>💡 Important:</strong> All information shared here is confidential and will only be used to provide you with the necessary support. 
+                You can trust these verified NGOs to handle your case with care and professionalism.
+            </p>
+        </div>
+
+        <form id="ngoForm">
+            <!-- NGO Selection Section -->
+            <div class="form-section">
+                <h3 class="section-title">🏢 Select an NGO</h3>
+                
+                <div class="form-group">
+                    <label>Choose an NGO to Contact <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="ngo1" name="ngo" value="women_aid_foundation" required>
+                            <div class="ngo-info">
+                                <div class="ngo-name">Women Aid Foundation</div>
+                                <div class="ngo-description">
+                                    Dedicated to providing legal aid, counseling, and shelter services to women in distress. 
+                                    Available 24/7 for emergency support. Contact: +91-1800-XXX-XXXX
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="ngo2" name="ngo" value="empower_her_network">
+                            <div class="ngo-info">
+                                <div class="ngo-name">Empower Her Work Network</div>
+                                <div class="ngo-description">
+                                    Specializes in workplace harassment cases and women's empowerment. Provides career counseling, 
+                                    legal consultation, and skill development programs. Contact: +91-1800-YYY-YYYY
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="ngo3" name="ngo" value="community_care_initiative">
+                            <div class="ngo-info">
+                                <div class="ngo-name">Community Care Initiative</div>
+                                <div class="ngo-description">
+                                    Community-based support group offering psychological counseling, rehabilitation services, 
+                                    and community awareness programs. Focus on domestic violence and family support. Contact: +91-1800-ZZZ-ZZZZ
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="radio-option">
+                            <input type="radio" id="ngo4" name="ngo" value="safe_space_alliance">
+                            <div class="ngo-info">
+                                <div class="ngo-name">Safe Space Alliance</div>
+                                <div class="ngo-description">
+                                    Provides safe housing, medical assistance, and legal support for victims of violence. 
+                                    Operates multiple shelters across the region with trained professionals. Contact: +91-1800-AAA-AAAA
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Section -->
+            <div class="form-section">
+                <h3 class="section-title">📝 Your Story</h3>
+                
+                <div class="form-group">
+                    <label for="story">Tell Us Your Story <span class="required">*</span></label>
+                    <textarea id="story" name="story" class="story-textarea" required 
+                        placeholder="Please share your story in detail. Include what happened, when it occurred, any actions you've taken so far, and what kind of support you're looking for. The more information you provide, the better we can help you."></textarea>
+                </div>
+            </div>
+
+            <!-- Evidence Section -->
+            <div class="form-section">
+                <h3 class="section-title">📎 Upload Evidence (Optional)</h3>
+                
+                <div class="form-group">
+                    <label>Supporting Documents/Evidence</label>
+                    <div class="file-upload-area" onclick="document.getElementById('fileUpload').click()">
+                        <div class="upload-icon">📤</div>
+                        <div class="upload-text">Click to Upload Evidence</div>
+                        <div class="upload-hint">
+                            Upload documents, photos, videos, or any evidence related to your case<br>
+                            Supported formats: JPG, PNG, PDF, MP4, DOCX (Max 10MB per file)
+                        </div>
+                        <input type="file" id="fileUpload" name="evidence" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+                    </div>
+                    <div id="filePreview" class="file-preview" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="request-btn">🆘 Request Help</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Website Content Managed by Ministry of Home Affairs, Govt. of India</p>
+        <p>For Emergency: Call 1930 | Email: womensafetyportal@gmail.com | Police: 100</p>
+        <p style="margin-top: 10px;">All NGOs listed are verified and trusted partners</p>
+    </div>
+
+    <script>
+        // File Upload Handling
+        const fileUpload = document.getElementById('fileUpload');
+        const filePreview = document.getElementById('filePreview');
+        let uploadedFiles = [];
+
+        fileUpload.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            
+            files.forEach(file => {
+                // Check file size (10MB max)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`File ${file.name} is too large. Maximum size is 10MB.`);
+                    return;
+                }
+                
+                uploadedFiles.push(file);
+            });
+            
+            displayFiles();
+        });
+
+        function displayFiles() {
+            if (uploadedFiles.length === 0) {
+                filePreview.style.display = 'none';
+                return;
+            }
+            
+            filePreview.style.display = 'block';
+            filePreview.innerHTML = '<strong>Uploaded Files:</strong><br><br>';
+            
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <span class="file-name">📄 ${file.name} (${(file.size / 1024).toFixed(2)} KB)</span>
+                    <button type="button" class="remove-file" onclick="removeFile(${index})">Remove</button>
+                `;
+                filePreview.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            displayFiles();
+        }
+
+        // Form Submission
+        const ngoForm = document.getElementById('ngoForm');
+        const successMessage = document.getElementById('successMessage');
+
+        ngoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const selectedNGO = document.querySelector('input[name="ngo"]:checked');
+            const ngoName = selectedNGO.nextElementSibling.querySelector('.ngo-name').textContent;
+            
+            const formData = {
+                ngo: selectedNGO.value,
+                ngoName: ngoName,
+                story: document.getElementById('story').value,
+                files: uploadedFiles.map(f => f.name),
+                timestamp: new Date().toISOString()
+            };
+            
+            // Log form data (in real application, this would be sent to a server)
+            console.log('NGO Support Request:', formData);
+            console.log('Uploaded Files:', uploadedFiles);
+            
+            // Show success message
+            successMessage.classList.add('show');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                ngoForm.reset();
+                uploadedFiles = [];
+                displayFiles();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 3000);
+            }, 2000);
+        });
+
+        // Add click effect to radio options
+        const radioOptions = document.querySelectorAll('.radio-option');
+        radioOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+            });
+        });
+    </script>
+</body>
+</html>

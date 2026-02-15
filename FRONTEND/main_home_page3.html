@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety And Incident Tracking Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #e91e63;
+            color: white;
+            padding: 8px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .top-bar-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            border-left: 1px solid white;
+            padding-left: 15px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.2);
+            border-bottom: 3px solid #ff69b4;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-left img {
+            height: 60px;
+        }
+
+        .header-title {
+            text-align: center;
+        }
+
+        .header-title h1 {
+            font-size: 24px;
+            color: #c2185b;
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            font-size: 18px;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        .header-right img {
+            height: 70px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #d81b60;
+            padding: 0 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #c2185b;
+        }
+
+        .navbar .home-icon {
+            font-size: 20px;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #c2185b 0%, #e91e63 50%, #f06292 100%);
+            padding: 40px 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .hero-image {
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-text {
+            flex: 1;
+            font-size: 20px;
+            line-height: 1.8;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .hero-circle {
+            background: rgba(255,255,255,0.2);
+            border: 3px solid white;
+            border-radius: 50%;
+            padding: 40px;
+            text-align: center;
+            min-width: 400px;
+        }
+
+        .hero-circle h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .hero-circle .phone {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .hero-circle .website {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .hero-leader-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero-leader-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+        }
+
+        .hero-leader-text {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-leader-text .name {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .hero-leader-text .title {
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        /* Crime Categories */
+        .crime-categories {
+            padding: 40px 50px;
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .crime-card {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.2);
+            border: 3px solid #ff69b4;
+        }
+
+        .crime-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .crime-card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .crime-card h3 {
+            color: white;
+            background: #c2185b;
+            padding: 10px;
+            margin: -20px -20px 15px -20px;
+            font-size: 16px;
+        }
+
+        .crime-card button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .crime-card button:hover {
+            background: #d81b60;
+        }
+
+        .info-box {
+            background: #fce4ec;
+            border: 2px solid #f06292;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .info-box h3 {
+            color: #c2185b;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .info-box a {
+            color: #e91e63;
+            text-decoration: none;
+        }
+
+        /* Learning Corner */
+        .learning-corner {
+            padding: 40px 50px;
+            background: white;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            color: #c2185b;
+        }
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .learning-card {
+            background: white;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .learning-card img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .learning-card h3 {
+            font-size: 16px;
+            color: #c2185b;
+            margin-bottom: 10px;
+        }
+
+        .learning-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .learning-card a {
+            color: #e91e63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Media Gallery */
+        .media-gallery {
+            padding: 40px 50px;
+            background: #fff0f5;
+        }
+
+        .media-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .media-tab {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.1);
+            border: 2px solid #ff69b4;
+            min-height: 320px;
+        }
+
+        .media-tab h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #c2185b;
+        }
+
+        .media-placeholder {
+            background: #f8bbd0;
+            height: 200px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c2185b;
+            font-weight: bold;
+        }
+
+        .media-content {
+            width: 100%;
+            height: 250px;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .media-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .media-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 5px;
+            display: block;
+        }
+        /* Video Gallery */
+        .video-gallery {
+            padding: 40px 50px;
+            background: white;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .video-card {
+            background: white;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.1);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 200px;
+            background: #000;
+        }
+
+        /* Footer */
+        .footer {
+            background: #c2185b;
+            color: white;
+            padding: 30px 50px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0 10px;
+            border-right: 1px solid white;
+        }
+
+        .footer-links a:last-child {
+            border-right: none;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-bottom {
+            font-size: 12px;
+            margin-top: 20px;
+            color: #fce4ec;
+        }
+
+        /* Carousel Navigation */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #fce4ec;
+            cursor: pointer;
+        }
+
+        .carousel-dot.active {
+            background: #e91e63;
+        }
+
+        /* Login Dropdown Styles */
+        .login-container {
+            position: relative;
+        }
+
+        .login-btn {
+            background: #ff1744;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #d50000;
+        }
+
+        .login-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(233, 30, 99, 0.3);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+            top: 100%;
+            border: 2px solid #ff69b4;
+        }
+
+        .login-dropdown-content a {
+            color: #c2185b;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            border-left: none;
+            padding-left: 16px;
+            margin-left: 0;
+        }
+
+        .login-dropdown-content a:hover {
+            background-color: #fce4ec;
+            color: #e91e63;
+            text-decoration: none;
+        }
+
+        .login-container:hover .login-dropdown-content {
+            display: block;
+        }
+
+        .login-btn i {
+            margin-left: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                margin-top: 10px;
+                width: 100%;
+                text-align: right;
+            }
+
+            .login-btn {
+                margin-left: auto; 
+            }
+
+            .login-dropdown-content {
+                left: auto;
+            }
+        }
+
+        .hero-image {
+    max-width: 550px;  /* Change this number */
+    height: auto;
+        }
+
+
+        .learning-card img {
+    width: 290px;   /* Change this */
+    height: 190px;  /* Change this */
+}
+
+.contact-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .contact-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 280px;
+            box-shadow: 0px 8px 16px 0px rgba(233, 30, 99, 0.3);
+            z-index: 1000;
+            border-radius: 4px;
+            overflow: hidden;
+            top: 100%;
+            border: 2px solid #ff69b4;
+        }
+
+        .contact-dropdown-content a {
+            color: #c2185b;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #fce4ec;
+        }
+
+        .contact-dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .contact-dropdown-content a:hover {
+            background-color: #fce4ec;
+            color: #e91e63;
+        }
+
+        .contact-dropdown:hover .contact-dropdown-content {
+            display: block;
+        }
+
+        .contact-icon {
+            font-size: 18px;
+        }
+
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .contact-label {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .contact-value {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">SKIP TO MAIN | SCREEN READER | </div>
+        <div class="top-bar-links">
+            <div class="login-container">
+                <button class="login-btn">
+                    Login / Signup ▼
+                </button>
+                <span id="ws-user-info" style="margin-right:12px; font-weight:bold; color:white;"></span>
+<button id="ws-logout-btn" style="
+    display:none;
+    background:#b71c1c;
+    color:white;
+    padding:6px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;">
+    Logout
+</button>
+                <div class="login-dropdown-content">
+                    <a href="login.html" class="user-login">👤 User Login</a>
+                    <a href="police-signin.html" class="police-login">🛡️ Police Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <img src="https://th.bing.com/th/id/OIP.TSDqfIDE1WEkbCMThQqLFAHaKm?w=116&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Emblem">
+            <img src="https://th.bing.com/th/id/OIP.m2SfWvx-tnUqRjIeCy7wqQHaHa?w=166&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="ICG Logo">
+        </div>
+        <div class="header-title">
+            <h1>महिला सुरक्षा आणि घटना नोंदणी पोर्टल</h1>
+            <p>Women Safety And Incident Tracking Portal</p>
+        </div>
+        <div class="header-right">
+            <img src="https://www.bing.com/th/id/OIP.YHufaYYtdq8EtHQRPAx_9QHaE8?w=245&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&pid=3.1&rm=2&ucfimg=1" alt="Flag">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navbar">
+        <a href="main home page3.html" class="home-icon">🏠</a>
+        <a href="register-complaint.html">Register a Complaint </a>
+
+        <a href="track_incident.html">Track your Incident</a>
+       
+        <a href="ngo-support.html"> NGO Support </a>
+        
+        <div class="contact-dropdown">
+            <a href="#" style="cursor: pointer;">Contact Us</a>
+            <div class="contact-dropdown-content">
+                <a href="tel:9529606237">
+                    <span class="contact-icon">📞</span>
+                    <div class="contact-text">
+                        <span class="contact-label">Phone Number</span>
+                        <span class="contact-value">9529606237</span>
+                    </div>
+                </a>
+                <a href="mailto:womensafetyportal@gmail.com">
+                    <span class="contact-icon">📧</span>
+                    <div class="contact-text">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">womensafetyportal@gmail.com</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <div class="hero-content">
+            <!-- PUT YOUR IMAGE LINK HERE -->
+            <img src="https://images.yourstory.com/cs/wordpress/2017/03/Featured-image-7-1.jpg?fm=png&auto=format&ar=2:1&mode=crop&crop=face" alt="Hero Image" class="hero-image">
+            
+            <div class="hero-text">
+                <p>We use Modern Technology To Raise your Voice</p>
+                
+            <br>
+                <p>Follow us , self efforts</p>
+            <br>
+                <p> Be safe! Be Alert!</p>
+            </div>
+            <div class="hero-circle">
+                <h2>Any Incident happened to you </h2>
+                <h2>DIRECTLY REPORT ON </h2>
+                <div class="phone">181</div>
+                <p>DIAL!!</p>
+                <div class="website">womensafetyportal.gov.in</div>
+                <p>Register your Complaint </p>
+            </div>
+
+            <!-- Leader Section -->
+            <div class="hero-leader-section">
+                <!-- PUT YOUR LEADER IMAGE LINK HERE -->
+                 <img src="https://image2url.com/images/1763975198742-8c5c7354-be3e-4728-ad07-6c4f704b5f27.png" alt="Esha Paryekar" class="hero-leader-image">
+                <div class="hero-leader-text">
+                    <div class="name">TARA KERKAR</div>
+                    <div class="title">"Women Activist" </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crime Categories -->
+    <div class="crime-categories">
+        <div class="crime-card">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23c2185b'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='20'%3EWOMEN/CHILDREN%3C/text%3E%3C/svg%3E" alt="Women/Children Crime">
+            <div class="crime-card-content">
+                <h3>WOMEN/CHILDREN RELATED CRIME</h3>
+                <button>Register Anonymously</button>
+                <button>Register & Track</button>
+            </div>
+        </div>
+        <div class="crime-card">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23f8bbd0'/%3E%3Ctext x='50%25' y='50%25' fill='%23c2185b' text-anchor='middle' dy='.3em' font-size='20'%3EFINANCIAL FRAUD%3C/text%3E%3C/svg%3E" alt="Financial Fraud">
+            <div class="crime-card-content">
+                <h3>FINANCIAL FRAUD</h3>
+                <button>Register a Complaint</button>
+            </div>
+        </div>
+        <div class="crime-card">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23e91e63'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='20'%3EOTHER CRIME%3C/text%3E%3C/svg%3E" alt="Other Crime">
+            <div class="crime-card-content">
+                <h3>OTHER CYBER CRIME</h3>
+                <button>Register a Complaint</button>
+            </div>
+        </div>
+        <div class="info-box">
+            <h3>What's new</h3>
+            <p>URL:</p>
+            <a href="#">womensafetyportal.gov.in</a>
+            <br><br>
+            <p>Latest safety precaustion relese by government for women safety
+                The Indian government has launched several initiatives to enhance women's safety, including:
+                Mandatory Women Director: Listed and large public companies must appoint at least one-woman director. 
+                1
+                Internal Complaints Committee (IC): Companies must comply with the Sexual Harassment of Women at Workplace (Prevention, Prohibition & Redressal) Act, 2013. 
+                1
+                SHe-Box (Sexual Harassment e-Box): A centralized online platform for women to register workplace harassment complaints. 
+                1
+                Creche Facility: Mandatory for establishments with 50+ employees under the Maternity Benefit (Amendment) Act, 2017. 
+                1
+                Credit Guarantee Scheme for Micro & Small Enterprises: Special incentives for women entrepreneurs. 
+                1
+                Prime Minister Employment Generation Programme (PMEGP): Higher subsidies for women in micro-enterprises. 
+                1
+                Stand-Up India (SUI) Scheme: Loans between ₹10 lakh – ₹1 crore for at least one-woman borrower per bank branch for greenfield enterprises. 
+                1</p>
+            <a href="#">womensafetyportal.gov.in</a>
+        </div>
+    </div>
+
+    <!-- Learning Corner -->
+    <div class="learning-corner">
+        <div class="section-title">
+            <span style="font-size: 40px;">📚</span>
+            <h2>Learning Corner</h2>
+        </div>
+        <div class="learning-grid">
+            <div class="learning-card">
+                <img src="https://th.bing.com/th/id/OIP.rHUX5JOtKZCx6ahze19VfgHaEK?w=304&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Manual">
+                <h3>CITIZEN MANUAL WOMEN SAFETY</h3>
+                <p>It is a document to describe the functionalities and workflow that is provided to citizens on the WOMEN SAFETY portal for reporting CASES.</p>
+                <a href="https://www.mha.gov.in/en/divisionofmha/women-safety-division">Read More ➜</a>
+            </div>
+            <div class="learning-card">
+                <img src="https://th.bing.com/th/id/OIP.Ny4GZ_1NSiZn1vlaU7AeuAHaFD?w=253&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Security">
+                <h3>WOMEN SAFETY TIPS</h3>
+                <p>1. Trust Your Instincts
+                    Your gut feeling is a powerful early-warning system. If a situation or person feels unsafe, act immediately by leaving or calling for help 
+                    Occupational Health and Safety Blog
+                    +1
+                    .
+                    2. Stay Aware of Your Surroundings
+                    Situational awareness helps you anticipate potential threats. Avoid distractions like headphones or phones, watch for suspicious behavior, and identify escape routes 
+                    Occupational Health and Safety Blog
+                    +1
+                   </p>
+                <a href="https://www.corporatetravelsafety.com/safety-tips/women_safety_tips_from_a_woman_cop/">Read More ➜</a>
+            </div>
+            <div class="learning-card">
+                <img src="https://th.bing.com/th/id/OIP.4ZfGnLYKA0wd7e-1C3wcSQHaEc?w=285&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Awareness">
+                <h3>WOMEN SAFETY AWARENESS</h3>
+                <p>Women’s safety in India is a pressing issue that has gained significant attention in recent years. Despite various initiatives and legal frameworks aimed at protecting women, challenges remain prevalent. This article explores the current state of women’s safety in India, the initiatives taken by the government, the challenges faced, and the role of technology in enhancing safety measures. It also highlights the impact of education and employment on women’s safety, community efforts, and future directions for improvement.</p>
+                <a href="https://sleepyclasses.com/womens-safety-in-india/">Read More ➜</a>
+            </div>
+            <div class="learning-card">
+                <img src="https://www.21twelveinteractive.com/wp-content/uploads/2021/10/Why-Women-Safety-App-is-Important.png" alt="Digest">
+                <h3>Role of Technology</h3>
+                <p>: Utilizing technology such as big data, Artificial Intelligence, and Blockchain technology to increase the efficiency of investigation and crime management. 
+                    1
+                    
+                    These topics highlight the multifaceted challenges women face in India and the importance of addressing them through comprehensive and effective measures.</p>
+                <a href="https://forumias.com/blog/women-safety-in-india-significance-and-challenges-explained-pointwise/">Read More ➜</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Gallery -->
+   
+    <div class="media-gallery">
+        <div class="section-title">
+            <span style="font-size: 40px;">🎬</span>
+            <h2>Media Gallery</h2>
+        </div>
+        <div class="media-tabs">
+            <div class="media-tab">
+                <h3>📘 Facebook <a href="https://www.facebook.com/"> </a></h3>
+                <!-- PASTE YOUR FACEBOOK IMAGE LINK BELOW -->
+                <div class="media-content">
+                    <img src="https://image2url.com/images/1763321385342-6794bb83-f64a-4d22-9910-f5d6fa2c69f6.png" alt="Facebook Post">
+                </div>
+            </div>
+            <div class="media-tab">
+                <h3>🐦 Twitter <a href="https://x.com/?lang=en-in"> </a></h3>
+                <!-- PASTE YOUR TWITTER IMAGE LINK BELOW -->
+                <div class="media-content">
+                    <img src="https://image2url.com/images/1763321747903-5bad2373-8dd3-4a3e-8059-6b38387ffd54.png" alt="Twitter Post">
+                </div>
+            </div>
+            <div class="media-tab">
+                <h3>▶️ Youtube</h3>
+                <!-- PASTE YOUR YOUTUBE EMBED LINK BELOW (replace VIDEO_ID) -->
+                <div class="media-content">
+                    <iframe src="https://www.youtube.com/embed/6eFeEHi9ODM?si=RxQOKQ9QJOFwz1Ld" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-links">
+            
+          
+            
+            <a href="feedback.html">Feedback</a>
+            <a href="#">Privacy Policy</a>
+           
+        </div>
+        <div class="social-icons">
+            <a href="https://twitter.com" class="social-icon" style="background: #000;">X</a>
+            <a href="https://www.facebook.com/" class="social-icon" style="background: #3b5998;">f</a>
+            <a href="https://wwww.youtube.com" class="social-icon" style="background: #ff0000;">▶</a>
+            
+        </div>
+        <div class="footer-bottom">
+            <p>Website Content Managed by sujal naik, vednat mesta , yash mandrekar.</p>
+            <p>Last Updated: 07/10/2025</p>
+            <p>Visitor Count: 10,000</p>
+        </div>
+    </div>
+
+    <script>
+        // Carousel functionality
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                dots[currentSlide].classList.remove('active');
+                dots[index].classList.add('active');
+                currentSlide = index;
+            });
+        });
+
+        // Auto-rotate carousel
+        setInterval(() => {
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % dots.length;
+            dots[currentSlide].classList.add('active');
+        }, 3000);
+    </script>
+    <script>
+async function refreshUserHeader() {
+  try {
+    const res = await fetch('/womensafetyportal/api/whoami.php', { credentials: 'same-origin' });
+    const json = await res.json();
+    const info = document.getElementById('ws-user-info');
+    const btn = document.getElementById('ws-logout-btn');
+    const loginLink = document.querySelector('.login-link');
+
+    if (json.logged_in) {
+      info.textContent = 'Logged in as: ' + (json.name || json.email);
+      btn.style.display = 'inline-block';
+      if (loginLink) loginLink.style.display = 'none';
+    } else {
+      info.textContent = '';
+      btn.style.display = 'none';
+      if (loginLink) loginLink.style.display = 'inline-block';
+    }
+  } catch (e) { console.log(e); }
+}
+
+document.getElementById('ws-logout-btn')?.addEventListener('click', async function () {
+  if (!confirm('Logout now?')) return;
+  await fetch('/womensafetyportal/api/logout.php', { method:'POST', credentials:'same-origin' });
+  window.location.reload();
+});
+
+refreshUserHeader();
+</script>
+</body>
+</html>

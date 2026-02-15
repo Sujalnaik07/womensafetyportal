@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Women Safety Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #e91e63;
+            color: white;
+            padding: 8px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .top-bar-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            border-left: 1px solid white;
+            padding-left: 15px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.2);
+            border-bottom: 3px solid #ff69b4;
+        }
+
+        .header-title {
+            text-align: center;
+            width: 100%;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            color: #c2185b;
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            font-size: 16px;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        /* Back Arrow */
+        .back-arrow {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: #e91e63;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .back-arrow:hover {
+            background: #c2185b;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.6);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.2);
+            border: 3px solid #ff69b4;
+        }
+
+        .form-title {
+            text-align: center;
+            color: #c2185b;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .info-box p {
+            color: #c2185b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #e91e63;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff69b4;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #c2185b;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #ff1744;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff69b4;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #e91e63;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Rating Stars */
+        .rating-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+
+        .star {
+            font-size: 30px;
+            cursor: pointer;
+            color: #ddd;
+            transition: color 0.2s;
+        }
+
+        .star:hover,
+        .star.active {
+            color: #ffd700;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #ff69b4;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            background: #fce4ec;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #e91e63;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+            color: white;
+            border: none;
+            padding: 15px 60px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #c2185b 0%, #e91e63 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: #c2185b;
+            color: white;
+            padding: 20px 50px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #fce4ec;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 15px 30px;
+            }
+
+            .back-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                top: 70px;
+                left: 10px;
+            }
+        }
+
+        /* Login Dropdown Styles */
+        .login-container {
+            position: relative;
+        }
+
+        .login-btn {
+            background: #ff1744;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #d50000;
+        }
+
+        .login-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(233, 30, 99, 0.3);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+            top: 100%;
+            border: 2px solid #ff69b4;
+        }
+
+        .login-dropdown-content a {
+            color: #c2185b;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            border-left: none;
+            padding-left: 16px;
+            margin-left: 0;
+        }
+
+        .login-dropdown-content a:hover {
+            background-color: #fce4ec;
+            color: #e91e63;
+            text-decoration: none;
+        }
+
+        .login-container:hover .login-dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Arrow -->
+    <a href="main home page3.html" class="back-arrow" title="Back to Home">
+        ←
+    </a>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">SKIP TO MAIN | SCREEN READER | </div>
+        <div class="top-bar-links">
+            <div class="login-container">
+                <button class="login-btn">
+                    Login / Signup ▼
+                </button>
+                <div class="login-dropdown-content">
+                    <a href="#" class="user-login">👤 User Login</a>
+                    <a href="#" class="police-login">🛡️ Police Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">
+            <h1>महिला सुरक्षा आणि घटना नोंदणी पोर्टल</h1>
+            <p>Women Safety And Incident Tracking Portal</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="success-message" id="successMessage">
+            ✓ Thank you for your feedback! Your response has been submitted successfully.
+        </div>
+
+        <h2 class="form-title">📝 Feedback Form</h2>
+        <p class="form-subtitle">
+            Your feedback helps us improve our services. Please take a moment to share your experience and suggestions with us.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>💡 Note:</strong> Your feedback is valuable to us. All responses are confidential and will be used solely to enhance our portal and services.
+            </p>
+        </div>
+
+        <form id="feedbackForm">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">👤 Your Information</h3>
+                
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number (Optional)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}">
+                </div>
+            </div>
+
+            <!-- Feedback Type Section -->
+            <div class="form-section">
+                <h3 class="section-title">📋 Feedback Type</h3>
+                
+                <div class="form-group">
+                    <label>What is your feedback about? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="website" name="feedbackType" value="website" required>
+                            <label for="website">Website Design & Navigation</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="service" name="feedbackType" value="service">
+                            <label for="service">Service Quality</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="complaint" name="feedbackType" value="complaint">
+                            <label for="complaint">Complaint Process</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="support" name="feedbackType" value="support">
+                            <label for="support">Support & Assistance</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="other" name="feedbackType" value="other">
+                            <label for="other">Other</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rating Section -->
+            <div class="form-section">
+                <h3 class="section-title">⭐ Overall Experience</h3>
+                
+                <div class="form-group">
+                    <label>How would you rate your overall experience? <span class="required">*</span></label>
+                    <div class="rating-group">
+                        <div class="stars" id="starRating">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <span class="rating-text" id="ratingText">Select rating</span>
+                    </div>
+                    <input type="hidden" id="ratingValue" name="rating" required>
+                </div>
+            </div>
+
+            <!-- Satisfaction Section -->
+            <div class="form-section">
+                <h3 class="section-title">😊 Satisfaction Level</h3>
+                
+                <div class="form-group">
+                    <label for="satisfaction">How satisfied are you with our portal? <span class="required">*</span></label>
+                    <select id="satisfaction" name="satisfaction" required>
+                        <option value="">-- Select Satisfaction Level --</option>
+                        <option value="very-satisfied">Very Satisfied</option>
+                        <option value="satisfied">Satisfied</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="dissatisfied">Dissatisfied</option>
+                        <option value="very-dissatisfied">Very Dissatisfied</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Detailed Feedback Section -->
+            <div class="form-section">
+                <h3 class="section-title">💬 Your Feedback</h3>
+                
+                <div class="form-group">
+                    <label for="feedback">Please share your detailed feedback <span class="required">*</span></label>
+                    <textarea id="feedback" name="feedback" required placeholder="Tell us what you think about our portal. What did you like? What can we improve? Any suggestions?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="suggestions">Suggestions for Improvement (Optional)</label>
+                    <textarea id="suggestions" name="suggestions" placeholder="Share any specific suggestions or features you'd like to see"></textarea>
+                </div>
+            </div>
+
+            <!-- Would Recommend Section -->
+            <div class="form-section">
+                <h3 class="section-title">🤝 Recommendation</h3>
+                
+                <div class="form-group">
+                    <label>Would you recommend our portal to others? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="recommend-yes" name="recommend" value="yes" required>
+                            <label for="recommend-yes">Yes, definitely</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="recommend-maybe" name="recommend" value="maybe">
+                            <label for="recommend-maybe">Maybe</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="recommend-no" name="recommend" value="no">
+                            <label for="recommend-no">No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Website Content Managed by Ministry of Home Affairs, Govt. of India</p>
+        <p>For Emergency: Call 1930 | Email: womensafetyportal@gmail.com</p>
+        <p style="margin-top: 10px;">Thank you for helping us improve!</p>
+    </div>
+
+    <script>
+        // Star Rating System
+        const stars = document.querySelectorAll('.star');
+        const ratingValue = document.getElementById('ratingValue');
+        const ratingText = document.getElementById('ratingText');
+        let selectedRating = 0;
+
+        const ratingLabels = {
+            1: 'Poor',
+            2: 'Fair',
+            3: 'Good',
+            4: 'Very Good',
+            5: 'Excellent'
+        };
+
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.getAttribute('data-rating'));
+                ratingValue.value = selectedRating;
+                updateStars(selectedRating);
+                ratingText.textContent = ratingLabels[selectedRating];
+            });
+
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                updateStars(rating);
+            });
+        });
+
+        document.getElementById('starRating').addEventListener('mouseleave', function() {
+            updateStars(selectedRating);
+        });
+
+        function updateStars(rating) {
+            stars.forEach(star => {
+                const starRating = parseInt(star.getAttribute('data-rating'));
+                if (starRating <= rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Form Submission
+        const feedbackForm = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+
+        feedbackForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validate rating
+            if (!ratingValue.value) {
+                alert('Please select a star rating!');
+                return;
+            }
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                feedbackType: document.querySelector('input[name="feedbackType"]:checked').value,
+                rating: ratingValue.value,
+                satisfaction: document.getElementById('satisfaction').value,
+                feedback: document.getElementById('feedback').value,
+                suggestions: document.getElementById('suggestions').value,
+                recommend: document.querySelector('input[name="recommend"]:checked').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Log form data (in real application, this would be sent to a server)
+            console.log('Feedback Data:', formData);
+
+            // Show success message
+            successMessage.classList.add('show');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                feedbackForm.reset();
+                selectedRating = 0;
+                updateStars(0);
+                ratingText.textContent = 'Select rating';
+                ratingValue.value = '';
+
+                // Hide success message after 3 more seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 3000);
+            }, 2000);
+        });
+
+        // Phone number validation
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+
+        // Email validation
+        const emailInput = document.getElementById('email');
+        emailInput.addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value) && this.value !== '') {
+                this.style.borderColor = '#f44336';
+            } else {
+                this.style.borderColor = '#ff69b4';
+            }
+        });
+    </script>
+</body>
+</html>

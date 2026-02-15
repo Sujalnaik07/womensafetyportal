@@ -1,0 +1,350 @@
+2025-11-19T14:59:58+01:00 | POST: Array
+(
+    [name] => VEDANT
+    [phone] => 0876745550
+    [email] => vedantmesta0907@gmail.com
+    [address] => cvbegnhrjuj
+    [incidentType] => molestation
+    [description] => bhgh
+    [datetime] => 2025-11-19T12:12
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-19T15:16:56+01:00 | POST: Array
+(
+    [name] => VEDANT
+    [phone] => 0876745550
+    [email] => vedantmesta0907@gmail.com
+    [address] => cvbegnhrjuj
+    [incidentType] => molestation
+    [description] => sdbjscsc
+    [datetime] => 2025-12-19T12:12
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-19T15:20:30+01:00 | POST: Array
+(
+    [name] => VEDANT
+    [phone] => 0876745550
+    [email] => vedantmesta0907@gmail.com
+    [address] => vaddem
+    [incidentType] => molestation
+    [description] => yash did it
+    [datetime] => 2025-12-19T19:50
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-20T08:10:34+01:00 | POST: Array
+(
+    [name] => VEDANT
+    [phone] => 0876745550
+    [email] => vedantmesta0907@gmail.com
+    [address] => vaddem
+    [incidentType] => stalking
+    [description] => at night
+    [datetime] => 2025-11-19T22:30
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-24T19:49:30+01:00 | POST: Array
+(
+    [name] => shreya
+    [phone] => 7777777777
+    [email] => shreya@example.com
+    [address] => new vaddem
+    [incidentType] => molestation
+    [description] => took place in daylight
+    [datetime] => 2005-05-09T11:30
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-24T19:57:21+01:00 | POST: Array
+(
+    [name] => vidhya
+    [phone] => 6666666666
+    [email] => vidhya@example.com
+    [address] => vaddem
+    [incidentType] => molestation
+    [description] => took place in bus
+    [datetime] => 1996-06-09T11:30
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-24T20:20:19+01:00 | POST: Array
+(
+    [name] => vidhya
+    [phone] => 6666666666
+    [email] => vidhya@example.com
+    [address] => new vaddem
+    [incidentType] => molestation
+    [description] => happened in daylight
+    [datetime] => 1995-08-09T11:30
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-24T20:23:34+01:00 | POST: Array
+(
+    [name] => vidhya
+    [phone] => 6666666666
+    [email] => vidhya@example.com
+    [address] => vasco
+    [incidentType] => molestation
+    [description] => happened in day
+    [datetime] => 1995-08-09T11:30
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-24T20:30:51+01:00 | POST: Array
+(
+    [name] => vidhya
+    [phone] => 6666666666
+    [email] => vidhya@example.com
+    [address] => new vaddem
+    [incidentType] => molestation
+    [description] => happened in daylight in bus
+    [datetime] => 1995-08-09T11:30
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-24T21:08:48+01:00 | POST: Array
+(
+    [name] => swati
+    [phone] => 0888888888
+    [email] => swati@example.com
+    [address] => sada
+    [incidentType] => physical abuse
+    [description] => on road
+    [datetime] => 2025-11-05T23:30
+    [location] => sada
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-25T06:14:56+01:00 | POST: Array
+(
+    [name] => esha
+    [phone] => 7666262792
+    [email] => esha.prykr@gmail.com
+    [address] => new vaddem
+    [incidentType] => cyberbullying
+    [description] => lost 25k in a phone call scam
+    [datetime] => 2025-11-24T22:10
+    [location] => new vaddem
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-25T06:25:41+01:00 | POST: Array
+(
+    [name] => Vencel Miranda
+    [phone] => 7894561237
+    [email] => esha.prykr@gmail.com
+    [address] => karashir moll agonda canacona Goa
+    [incidentType] => physical abuse
+    [description] => Mom got angry and kicked me because i got back in 5 subjects
+    [datetime] => 2025-10-04T10:55
+    [location] => Agonda
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-25T07:34:32+01:00 | POST: Array
+(
+    [name] => urvee
+    [phone] => 1234567890
+    [email] => urvee1@gmail.com
+    [address] => panaji
+    [incidentType] => other
+    [description] => mental harrasment
+    [datetime] => 2005-11-25T12:03
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2025-11-25T07:48:30+01:00 | POST: Array
+(
+    [name] => gauri
+    [phone] => 1234567890
+    [email] => gauri@123
+    [address] => porvorim
+    [incidentType] => cyberbullying
+    [description] => lost 25k
+    [datetime] => 1995-11-24T11:30
+    [location] => vasco
+)
+ | FILES: Array
+(
+    [evidence] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+

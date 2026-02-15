@@ -1,0 +1,8 @@
+2025-11-19T14:59:58+01:00 | Unknown column 'name' in 'field list'
+2025-11-19T21:07:32+01:00 register error: Unknown column 'phone' in 'field list'
+2025-11-19T21:07:36+01:00 register error: Unknown column 'phone' in 'field list'
+2025-11-19T21:10:40+01:00 register error: Unknown column 'phone' in 'field list'
+2025-11-19T21:25:47+01:00 register error: Unknown column 'phone' in 'field list'
+2025-11-19T21:26:11+01:00 register error: Unknown column 'phone' in 'field list'
+2025-11-19T21:34:59+01:00 register error: Unknown column 'phone' in 'field list'
+2025-11-24T21:38:27+01:00 | delete_incident.php error: Unknown column 'evidence' in 'field list' | raw input: {"incident_id":1}

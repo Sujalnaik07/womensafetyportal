@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sign in — WomenSafety</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* Pink theme */
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #ff4f8b, #ff7fb6);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 360px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(255,105,150,0.25);
+      text-align: center;
+      animation: floatIn .45s ease;
+    }
+    h1 { color:#ff2f72; margin:0 0 14px; font-size:24px; }
+    p.lead { margin:0 0 18px; color:#666; font-size:14px; }
+    input[type="email"], input[type="password"] {
+      width:100%; padding:12px 14px; margin:8px 0 12px;
+      border-radius:10px; border:1.5px solid #ff8fb5; outline:none;
+      font-size:14px;
+    }
+    input:focus { box-shadow:0 4px 12px rgba(255,47,114,0.12); border-color:#ff2f72; }
+    button {
+      width:100%; padding:12px; border-radius:10px; border:none;
+      background:#ff2f72; color:white; font-weight:700; cursor:pointer;
+      box-shadow:0 8px 18px rgba(255,47,114,0.18);
+    }
+    button:hover { transform:translateY(-1px); }
+    .muted { font-size:13px; color:#888; margin-top:12px; }
+    .muted a { color:#ff2f72; text-decoration:none; }
+    .msg { margin-top:12px; font-weight:600; }
+    .msg.error { color:#c0392b; }
+    .msg.success { color:#138000; }
+    @keyframes floatIn { from { opacity:0; transform: translateY(14px) } to { opacity:1; transform:none } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome back</h1>
+    <p class="lead">Sign in to your account</p>
+
+    <form id="loginForm" autocomplete="on">
+      <input type="email" name="email" placeholder="Email address" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Sign in</button>
+      <div id="msg" class="msg" aria-live="polite"></div>
+    </form>
+
+    <p class="muted">Don't have an account? <a href="/womensafetyportal/FRONTEND/register.html">Create one</a></p>
+  </div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msgEl = document.getElementById('msg');
+  msgEl.className = 'msg';
+  msgEl.textContent = 'Signing in…';
+
+  const fd = new FormData(e.target);
+
+  try {
+    const res = await fetch('/womensafetyportal/api/login.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin' // IMPORTANT: allow cookies/session
+    });
+
+    // log status for debugging
+    console.log('Login HTTP status:', res.status);
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch (err) {
+      console.error('Invalid JSON response:', text);
+      msgEl.className = 'msg error';
+      msgEl.textContent = 'Server error: invalid response';
+      return;
+    }
+
+    console.log('Login response:', data);
+    if (data.success) {
+      msgEl.className = 'msg success';
+      msgEl.textContent = 'Login successful — Redirecting...';
+
+      // choose destination
+      const dest = (data.role === 'police') ? '/womensafetyportal/FRONTEND/police-dashboard.html' : '/womensafetyportal/FRONTEND/main_home_page3.html';
+      // small delay for UX
+      setTimeout(() => window.location.href = dest, 600);
+    } else {
+      msgEl.className = 'msg error';
+      msgEl.textContent = data.error || 'Invalid credentials';
+    }
+  } catch (err) {
+    console.error('Network/login failed', err);
+    msgEl.className = 'msg error';
+    msgEl.textContent = 'Network or server error';
+  }
+});
+</script>
+</body>
+</html>

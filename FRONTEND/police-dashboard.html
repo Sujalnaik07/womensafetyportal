@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Police Dashboard - Women Safety Portal</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg,#8b7355 0%,#a89580 50%,#c4b5a0 100%);
+            min-height:100vh;
+        }
+        /* Top Bar */
+        .top-bar { background:#5c4a33; color:white; padding:10px 50px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 10px rgba(0,0,0,.3); }
+        .top-bar-left{font-size:12px;font-weight:bold;letter-spacing:1px;}
+        .logout-btn{background:#d32f2f;color:white;padding:8px 20px;border:none;border-radius:5px;cursor:pointer;font-weight:bold;font-size:13px;transition:background .3s;}
+        .logout-btn:hover{background:#b71c1c;}
+        /* Header */
+        .header{background:linear-gradient(135deg,#6d5a3d 0%,#8b7355 100%);color:white;padding:30px 50px;box-shadow:0 4px 15px rgba(0,0,0,.3);}
+        .header-content{display:flex;align-items:center;gap:20px;max-width:1400px;margin:0 auto;}
+        .badge-icon{width:80px;height:80px;background:#ffd700;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 4px 15px rgba(0,0,0,.3);border:4px solid #fff;}
+        .header-text h1{font-size:32px;margin-bottom:5px;text-shadow:2px 2px 4px rgba(0,0,0,.3);}
+        .header-text p{font-size:16px;opacity:.9;}
+        /* Main Container */
+        .container{max-width:1400px;margin:40px auto;padding:0 50px;}
+        .welcome-section{background:white;padding:20px 30px;border-radius:10px;margin-bottom:30px;box-shadow:0 4px 15px rgba(0,0,0,.2);border-left:5px solid #8b7355;}
+        .welcome-section h2{color:#5c4a33;font-size:24px;margin-bottom:10px;}
+        .welcome-section p{color:#666;font-size:14px;line-height:1.6;}
+        /* Dashboard Grid */
+        .dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-bottom:30px;}
+        /* Cards */
+        .dashboard-card{background:white;border-radius:15px;padding:30px;box-shadow:0 8px 25px rgba(0,0,0,.2);border:3px solid #8b7355;transition:transform .3s,box-shadow .3s;}
+        .dashboard-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,.3);}
+        .card-header{display:flex;align-items:center;gap:15px;margin-bottom:20px;padding-bottom:15px;border-bottom:3px solid #c4b5a0;}
+        .card-icon{width:60px;height:60px;background:linear-gradient(135deg,#8b7355 0%,#a89580 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 10px rgba(0,0,0,.2);}
+        .card-title h3{color:#5c4a33;font-size:22px;margin-bottom:5px;}
+        .card-title p{color:#666;font-size:13px;}
+        /* Stats */
+        .stats-container{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px;}
+        .stat-box{background:linear-gradient(135deg,#f5f5f5 0%,#e0e0e0 100%);padding:20px;border-radius:10px;text-align:center;border:2px solid #c4b5a0;}
+        .stat-number,.card-number{font-size:36px;font-weight:bold;color:#5c4a33;margin-bottom:5px;}
+        .stat-label{font-size:13px;color:#666;font-weight:bold;}
+        .stat-box.total{background:linear-gradient(135deg,#fff3e0 0%,#ffe0b2 100%);border-color:#ff9800;}
+        .stat-box.total .stat-number{color:#e65100;}
+        .stat-box.pending{background:linear-gradient(135deg,#fff9c4 0%,#fff59d 100%);border-color:#fbc02d;}
+        .stat-box.pending .stat-number{color:#f57f17;}
+        .stat-box.resolved{background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%);border-color:#66bb6a;}
+        .stat-box.resolved .stat-number{color:#2e7d32;}
+        /* Table */
+        .incidents-table{margin-bottom:20px;overflow-x:auto;}
+        table{width:100%;border-collapse:collapse;}
+        thead{background:#8b7355;color:white;}
+        th{padding:12px;text-align:left;font-size:13px;font-weight:bold;}
+        td{padding:12px;border-bottom:1px solid #e0e0e0;font-size:13px;}
+        tbody tr:hover{background:#f5f5f5;}
+        .status-badge{padding:6px 12px;border-radius:14px;font-size:13px;font-weight:700;display:inline-block;}
+        .status-badge.new{background:#ffebee;color:#c62828;}
+        .status-badge.in-progress{background:#fff9c4;color:#f57f17;}
+        .status-badge.resolved{background:#e8f5e9;color:#2e7d32;}
+        /* buttons & update area */
+        .card-actions{display:flex;gap:15px;margin-top:25px;}
+        .action-btn{flex:1;padding:15px;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;}
+        .btn-primary{background:linear-gradient(135deg,#8b7355 0%,#6d5a3d 100%);color:white;box-shadow:0 4px 15px rgba(139,115,85,.4);}
+        .btn-secondary{background:linear-gradient(135deg,#2196f3 0%,#1976d2 100%);color:white;box-shadow:0 4px 15px rgba(33,150,243,.4);}
+        .update-form{display:none;background:#f5f5f5;padding:20px;border-radius:10px;margin-top:20px;border:2px solid #c4b5a0;}
+        .update-form.show{display:block;animation:slideDown .3s ease-in-out;}
+        @keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+        .form-group{margin-bottom:15px;}
+        .form-group label{display:block;color:#5c4a33;font-weight:bold;margin-bottom:8px;font-size:14px;}
+        .form-group select,.form-group textarea{width:100%;padding:10px;border:2px solid #c4b5a0;border-radius:8px;font-size:14px;}
+        .submit-update-btn{background:#4caf50;color:white;padding:12px 30px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:all .3s;}
+        .submit-update-btn:hover{background:#388e3c;transform:translateY(-2px);}
+        .footer{background:#5c4a33;color:white;padding:20px 50px;text-align:center;margin-top:50px;}
+        .footer p{font-size:12px;opacity:.9;}
+        /* responsive */
+        @media (max-width:968px){ .dashboard-grid{grid-template-columns:1fr;} .stats-container{grid-template-columns:1fr;} .container{padding:0 20px;} .header-content{flex-direction:column;text-align:center;} }
+        @media (max-width:600px){ .card-actions{flex-direction:column;} }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">POLICE CONTROL ROOM | WOMEN SAFETY DIVISION</div>
+        <!-- change logout href to your real homepage -->
+        <button class="logout-btn" onclick="window.location.href='main_home_page3.html'">Logout</button>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="badge-icon">🛡️</div>
+            <div class="header-text">
+                <h1>Police Dashboard</h1>
+                <p>Women Safety & Incident Management System</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2>Welcome, Officer!</h2>
+            <p>Manage and track all reported incidents. Your quick response can save lives. Stay vigilant and act promptly on all cases.</p>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Card 1: Incident Overview -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">
+                        <h3>Incident Overview</h3>
+                        <p>Track all reported incidents and their status</p>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-container">
+                    <div class="stat-box total">
+                        <div class="card-number" id="totalIncidents">0</div>
+                        <div class="stat-label">Total Incidents</div>
+                    </div>
+
+                    <div class="stat-box pending">
+                        <div class="stat-number" id="presentCasesCount">0</div>
+                        <div class="stat-label">Present Cases</div>
+                    </div>
+
+                    <div class="stat-box resolved">
+                        <div class="stat-number" id="pastCasesCount">0</div>
+                        <div class="stat-label">Past Cases</div>
+                    </div>
+                </div>
+
+                <!-- Present Cases Table -->
+                <div class="incidents-table">
+                    <h4 style="color:#5c4a33;margin-bottom:15px;font-size:16px;">Present Cases (Active)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Case ID</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="presentCasesTableBody">
+                            <!-- live rows inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Past Cases Table -->
+                <div class="incidents-table" style="margin-top:20px;">
+                    <h4 style="color:#5c4a33;margin-bottom:15px;font-size:16px;">Past Cases (Resolved/Closed)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Case ID</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pastCasesTableBody">
+                            <!-- live rows inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card-actions">
+                    <button class="action-btn btn-primary" onclick="viewAllIncidents()">📋 View All Incidents</button>
+                    <button class="action-btn btn-secondary" onclick="generateReport()">📄 Generate Report</button>
+                </div>
+            </div>
+
+            <!-- Card 2: Incident Update -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-icon">✏️</div>
+                    <div class="card-title">
+                        <h3>Incident Update</h3>
+                        <p>Update case status and add investigation notes</p>
+                    </div>
+                </div>
+
+                <!-- Quick Update Info -->
+                <div style="background:#fff3e0;padding:15px;border-radius:8px;margin-bottom:20px;border-left:4px solid #ff9800;">
+                    <p style="color:#e65100;font-size:13px;line-height:1.6;"><strong>Important:</strong> Keep stakeholders informed by updating case status regularly. Document all actions taken for transparency.</p>
+                </div>
+
+                <!-- Case Selection -->
+                <div class="form-group">
+                    <label>Select Case ID</label>
+                    <select id="caseSelect">
+                        <option value="">-- Choose a case --</option>
+                        <!-- optional: this list can be populated dynamically via API -->
+                    </select>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card-actions">
+                    <button class="action-btn btn-primary" onclick="toggleUpdateForm()">✏️ Update Status</button>
+                    <button class="action-btn btn-secondary" onclick="viewCaseDetails()">🔍 View Details</button>
+                </div>
+
+                <!-- Update Form (Hidden by default) -->
+                <div class="update-form" id="updateForm">
+                    <h4 style="color:#5c4a33;margin-bottom:15px;">Update Case Information</h4>
+
+                    <div class="form-group">
+                        <label>Update Status</label>
+                        <select id="statusUpdate">
+                            <option value="Reported">New</option>
+                            <option value="Under Investigation">Under Investigation</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Investigation Notes</label>
+                        <textarea id="investigationNotes" placeholder="Enter investigation details, actions taken, evidence collected, next steps, etc."></textarea>
+                    </div>
+
+                    <button class="submit-update-btn" onclick="submitUpdate()">Submit Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Police Control Room - Women Safety Division | Govt. of India</p>
+        <p style="margin-top:10px;">Emergency Helpline: 100 | Women Helpline: 1091 | Cyber Crime: 1930</p>
+    </div>
+
+    <script>
+        // small UI helpers (unchanged from your original)
+        function toggleUpdateForm() {
+            const caseSelect = document.getElementById('caseSelect');
+            const updateForm = document.getElementById('updateForm');
+            if (caseSelect.value === '') { alert('Please select a case first!'); return; }
+            updateForm.classList.toggle('show');
+        }
+        function viewAllIncidents() { alert('Opening full incident list...'); }
+        function generateReport() { alert('Generating comprehensive report...'); }
+        function viewCaseDetails() {
+            const caseSelect = document.getElementById('caseSelect');
+            if (caseSelect.value === '') { alert('Please select a case first!'); return; }
+            alert(`Opening details for Case: ${caseSelect.value}`);
+        }
+        
+async function submitUpdate() {
+  const caseSelect = document.getElementById('caseSelect');
+  const statusUpdate = document.getElementById('statusUpdate');
+  const investigationNotes = document.getElementById('investigationNotes');
+
+  const incidentId = Number(caseSelect.value);
+  if (!incidentId) {
+    alert('Please select a case first!');
+    return;
+  }
+
+  const payload = {
+    incident_id: incidentId,
+    status: statusUpdate.value,
+    notes: investigationNotes.value.trim()
+  };
+
+  try {
+    const btn = document.querySelector('.submit-update-btn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Updating...'; }
+
+    const res = await fetch('/womensafetyportal/api/update_incident.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); }
+    catch(e) { alert('Server error'); console.log('RAW:', text); return; }
+
+    if (!json.success) {
+      alert('Update failed: ' + json.error);
+      console.error(json);
+      return;
+    }
+
+    alert(`✓ Case ${json.incident_id} updated successfully!\nStatus: ${json.new_status}`);
+
+    investigationNotes.value = '';
+    document.getElementById('updateForm').classList.remove('show');
+
+    if (typeof loadDashboard === 'function') loadDashboard();
+
+  } catch (err) {
+    console.error(err);
+    alert('Network error');
+  } finally {
+    const btn = document.querySelector('.submit-update-btn');
+    if (btn) { btn.disabled = false; btn.textContent = 'Submit Update'; }
+  }
+}
+
+
+    </script>
+
+    <!-- Dashboard loader: single, clean function -->
+    <script>
+    async function loadDashboard() {
+      try {
+        // 1) fetch counts
+        const sRes = await fetch('/womensafetyportal/api/get_dashboard_stats.php');
+        const sJson = await sRes.json();
+        if (sJson.success && sJson.stats) {
+          const st = sJson.stats;
+          // DB keys may be snake_case; handle both possibilities
+          document.getElementById('totalIncidents').textContent = st.total_incidents ?? st.totalIncidents ?? 0;
+          document.getElementById('presentCasesCount').textContent = st.present_cases ?? st.presentCases ?? 0;
+          document.getElementById('pastCasesCount').textContent = st.past_cases ?? st.pastCases ?? 0;
+        }
+
+        // helper to choose badge class
+        function statusBadgeClass(status) {
+          if (!status) return 'status-badge';
+          const st = status.toString().toLowerCase();
+          if (st.includes('new') || st.includes('reported')) return 'status-badge new';
+          if (st.includes('progress') || st.includes('investigation') || st.includes('ongoing')) return 'status-badge in-progress';
+          if (st.includes('resolved') || st.includes('closed') || st.includes('solved')) return 'status-badge resolved';
+          return 'status-badge';
+        }
+
+        // 2) fetch present cases
+        const presentRes = await fetch('/womensafetyportal/api/get_present_cases.php?limit=10');
+        const presentJson = await presentRes.json();
+        if (presentJson.success) {
+          const tbody = document.getElementById('presentCasesTableBody');
+          tbody.innerHTML = '';
+          // Fill caseSelect dropdown too (optional)
+          const caseSelect = document.getElementById('caseSelect');
+          caseSelect.innerHTML = '<option value="">-- Choose a case --</option>';
+          for (const row of presentJson.cases || []) {
+            // determine case ID / display values
+            const id = row.incident_id ?? row.complaint_id ?? '';
+            const caseText = id ? `#WS-${String(id).padStart(3,'0')}` : '';
+            const typeText = row.incident_type ?? row.description ?? '';
+            const dateText = row.incident_date ?? row.created_at ?? '';
+            const statusText = row.status ?? '';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${caseText}</strong></td>
+              <td>${escapeHtml(typeText)}</td>
+              <td>${escapeHtml(dateText)}</td>
+              <td><span class="${statusBadgeClass(statusText)}">${escapeHtml(statusText)}</span></td>
+            `;
+            tbody.appendChild(tr);
+
+            // add to caseSelect dropdown (value uses incident_id so update APIs can use it)
+            if (id) {
+              const opt = document.createElement('option');
+              opt.value = id;
+              opt.textContent = `${caseText} - ${typeText} (${statusText})`;
+              caseSelect.appendChild(opt);
+            }
+          }
+        }
+
+        // 3) fetch past cases
+        const pastRes = await fetch('/womensafetyportal/api/get_past_cases.php?limit=10');
+        const pastJson = await pastRes.json();
+        if (pastJson.success) {
+          const tbody = document.getElementById('pastCasesTableBody');
+          tbody.innerHTML = '';
+          for (const row of pastJson.cases || []) {
+            const id = row.incident_id ?? row.complaint_id ?? '';
+            const caseText = id ? `#WS-${String(id).padStart(3,'0')}` : '';
+            const typeText = row.incident_type ?? row.description ?? '';
+            const dateText = row.incident_date ?? row.created_at ?? '';
+            const statusText = row.status ?? '';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${caseText}</strong></td>
+              <td>${escapeHtml(typeText)}</td>
+              <td>${escapeHtml(dateText)}</td>
+              <td><span class="${statusBadgeClass(statusText)}">${escapeHtml(statusText)}</span></td>
+            `;
+            tbody.appendChild(tr);
+          }
+        }
+      } catch (err) {
+        console.error('Dashboard load failed', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"'`]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[s]));
+    }
+
+    // load on page ready
+    document.addEventListener('DOMContentLoaded', loadDashboard);
+    // optionally auto-refresh every 30s:
+    // setInterval(loadDashboard, 30000);
+    </script>
+</body>
+</html>

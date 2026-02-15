@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Track Incident - Women Safety Portal</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff7fb;color:#333;padding:20px;}
+  .card{background:white;border-radius:10px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.06);max-width:900px;margin:18px auto;}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  input[type=text], textarea, select {padding:10px;border:1px solid #ddd;border-radius:6px;width:100%}
+  .btn{background:#e91e63;color:white;padding:10px 14px;border:none;border-radius:8px;cursor:pointer}
+  .muted{color:#666;font-size:0.95rem}
+  .updates{margin-top:12px}
+  .update-item{border-left:4px solid #f0f0f0;padding:12px;margin-bottom:10px;background:#fbfbfb;border-radius:6px}
+  .evidence-list img{max-width:120px;margin-right:8px;border-radius:6px;border:1px solid #eee}
+  .small{font-size:0.9rem;color:#555}
+  .status-badge {display:inline-block;padding:6px 10px;border-radius:20px;font-weight:bold;}
+  .status-filed { background:#fff3e0; color:#e65100; border:1px solid #ffd9b3;}
+  .status-progress { background:#fff9c4; color:#f57f17; border:1px solid #fff2a8;}
+  .status-investig { background:#fff3f8; color:#d81b60; border:1px solid #ffd0e6;}
+  .status-resolved { background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9;}
+  .no-updates { color:#777; background:#fff; border:1px dashed #eee; padding:12px; border-radius:6px; }
+  @media (max-width:600px){ .card{padding:16px} }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Track Incident</h2>
+  <p class="muted">Enter numeric Incident ID (e.g. <code>5</code>)</p>
+
+  <div class="row" style="margin-top:10px">
+    <input type="text" id="incidentIdInput" placeholder="Incident ID (e.g. 5)">
+    <button class="btn" id="trackButton">Track</button>
+  </div>
+
+  <div id="loading" style="display:none;margin-top:12px">Loading...</div>
+  <div id="noResult" style="display:none;margin-top:12px;color:#d32f2f">No incident found for that ID.</div>
+
+  <div id="resultsContainer" style="display:none;margin-top:18px">
+    <div id="incidentCard" class="card" style="background:#fff6f8">
+      <h3 id="cTitle">—</h3>
+
+      <!-- Delete button appears here -->
+      <div style="margin-top:8px;">
+        <button id="deleteIncidentBtn" class="btn" style="background:#d32f2f;border:none;">Delete Incident</button>
+        <span id="deleteMsg" style="margin-left:10px;color:#d32f2f;display:none;">Deleted</span>
+      </div>
+
+      <p class="small" style="margin-top:12px">Incident ID: <span id="cCode">—</span> | Status: <b id="cStatus">—</b></p>
+      <p><strong>Type:</strong> <span id="cType">—</span></p>
+      <p><strong>Location:</strong> <span id="cLocation">—</span></p>
+
+      <!-- Description -->
+      <div style="margin-top:12px;margin-bottom:12px;">
+        <h4 style="margin:0 0 6px 0;color:#333;font-size:1rem;">Description</h4>
+        <p id="cDesc" style="white-space:pre-wrap;color:#222;margin:0;font-size:0.98rem;"></p>
+      </div>
+
+      <!-- Evidence area -->
+      <div class="evidence-list" id="evidenceList" style="margin-top:12px"></div>
+
+      <p class="small" style="margin-top:12px">Reported on: <span id="cCreated">—</span></p>
+    </div>
+
+    <!-- Investigation timeline -->
+    <h4 style="margin-top:14px">Investigation Timeline</h4>
+    <div id="updateTimeline" class="updates"></div>
+  </div>
+</div>
+
+<script>
+/* helper: get incident */
+async function fetchIncidentById(id) {
+  const res = await fetch(`/womensafetyportal/api/get_incident.php?id=${encodeURIComponent(id)}`, {
+    headers: { 'Accept': 'application/json' },
+    credentials: 'same-origin'
+  });
+  return res.json();
+}
+
+/* Delete incident (hard delete) */
+async function deleteIncidentById(incidentId) {
+  if (!/^\d+$/.test(String(incidentId))) {
+    alert('Invalid incident id');
+    return false;
+  }
+
+  const ok = confirm('⚠️ Delete incident #' + incidentId + '? This action is permanent and cannot be undone. Continue?');
+  if (!ok) return false;
+
+  try {
+    document.getElementById('deleteIncidentBtn').disabled = true;
+    document.getElementById('deleteIncidentBtn').textContent = 'Deleting...';
+
+    const res = await fetch('/womensafetyportal/api/delete_incident.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ incident_id: Number(incidentId) })
+    });
+
+    const json = await res.json();
+    if (!json.success) {
+      alert('Delete failed: ' + (json.error || 'server error'));
+      document.getElementById('deleteIncidentBtn').disabled = false;
+      document.getElementById('deleteIncidentBtn').textContent = 'Delete Incident';
+      return false;
+    }
+
+    document.getElementById('resultsContainer').style.display = 'none';
+    document.getElementById('deleteMsg').style.display = 'inline';
+    alert('Incident deleted successfully.');
+    return true;
+
+  } catch (err) {
+    console.error(err);
+    alert('Network or server error while deleting');
+    document.getElementById('deleteIncidentBtn').disabled = false;
+    document.getElementById('deleteIncidentBtn').textContent = 'Delete Incident';
+    return false;
+  }
+}
+
+/* helper: map status to a badge */
+function statusBadgeHtml(status) {
+  if (!status) return '<span class="status-badge">—</span>';
+  const s = status.toLowerCase();
+  let cls = 'status-badge';
+  if (s.includes('file') || s.includes('reported')) cls += ' status-filed';
+  else if (s.includes('progress') || s.includes('in progress')) cls += ' status-progress';
+  else if (s.includes('investig') || s.includes('under')) cls += ' status-investig';
+  else if (s.includes('resolv') || s.includes('closed')) cls += ' status-resolved';
+  return `<span class="${cls}">${escapeHtml(status)}</span>`;
+}
+
+function escapeHtml(str){
+  return String(str||'').replace(/[&<>"'`]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[s]));
+}
+
+/* track button action */
+document.getElementById('trackButton').addEventListener('click', async function(){
+  const input = document.getElementById('incidentIdInput');
+  const val = input.value.trim();
+  if (!val) { alert('Enter Incident ID'); return; }
+  if (!/^\d+$/.test(val)) { alert('Please enter numeric incident id'); return; }
+
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('noResult').style.display = 'none';
+  document.getElementById('resultsContainer').style.display = 'none';
+  document.getElementById('deleteMsg').style.display = 'none';
+  document.getElementById('deleteIncidentBtn').disabled = false;
+  document.getElementById('deleteIncidentBtn').textContent = 'Delete Incident';
+
+  try {
+    const json = await fetchIncidentById(val);
+    document.getElementById('loading').style.display = 'none';
+
+    if (!json.success) {
+      document.getElementById('noResult').style.display = 'block';
+      return;
+    }
+
+    const r = json.incident;
+    const titleText = (r.description && r.description.length > 0) ? (r.description.slice(0,90) + (r.description.length>90 ? '…' : '')) : ('Incident #' + r.incident_id);
+    document.getElementById('cTitle').textContent = titleText;
+    document.getElementById('cCode').textContent = r.incident_id || '—';
+    document.getElementById('cStatus').innerHTML = statusBadgeHtml(r.status || r.incident_status || '—');
+    document.getElementById('cType').textContent = r.incident_type || '—';
+    document.getElementById('cLocation').textContent = r.location || '—';
+    document.getElementById('cDesc').textContent = r.description || '—';
+    document.getElementById('cCreated').textContent = r.incident_datetime || r.created_at || '—';
+
+    // evidence list
+    const evDiv = document.getElementById('evidenceList');
+    evDiv.innerHTML = '';
+    const evidenceField = r.evidence || r.evidence_csv || r.evidence_files || '';
+    if (evidenceField) {
+      const files = String(evidenceField).split(',').map(s=>s.trim()).filter(Boolean);
+      files.forEach(f => {
+        const a = document.createElement('a');
+        a.href = `/womensafetyportal/api/uploads/${encodeURIComponent(f)}`;
+        a.target = '_blank';
+        a.textContent = f;
+        a.style.display = 'inline-block';
+        a.style.marginRight = '8px';
+        a.className = 'small';
+        evDiv.appendChild(a);
+      });
+    }
+
+    // updates
+    const updates = json.updates || [];
+    const out = document.getElementById('updateTimeline');
+    out.innerHTML = '';
+    if (updates.length === 0) {
+      out.innerHTML = '<div class="no-updates">No investigation updates yet.</div>';
+    } else {
+      updates.forEach(u => {
+        const div = document.createElement('div');
+        div.className = 'update-item';
+        const when = escapeHtml(u.created_at || u.timestamp || '');
+        const author = escapeHtml(u.author || u.officer || 'Officer');
+        const newStatus = escapeHtml(u.new_status || u.status || '');
+        const note = escapeHtml(u.note || u.notes || '');
+        div.innerHTML = `
+          <div class="small"><strong>${when}</strong> — ${author}</div>
+          <div style="margin-top:8px">${ newStatus ? '<strong>Status:</strong> ' + statusBadgeHtml(newStatus) : '' }</div>
+          <div style="margin-top:8px">${note || ''}</div>
+        `;
+        out.appendChild(div);
+      });
+    }
+
+    document.getElementById('resultsContainer').style.display = 'block';
+
+  } catch (err) {
+    document.getElementById('loading').style.display = 'none';
+    console.error(err);
+    alert('Server error or network issue');
+  }
+});
+
+/* wire delete button */
+document.addEventListener('click', function(e) {
+  if (e.target && e.target.id === 'deleteIncidentBtn') {
+    const id = document.getElementById('cCode').textContent;
+    deleteIncidentById(id);
+  }
+});
+
+/* auto-run if ?incident_id=NN */
+(function(){
+  const url = new URL(window.location.href);
+  const q = url.searchParams.get('incident_id') || url.searchParams.get('id');
+  if (q && /^\d+$/.test(q)) {
+    document.getElementById('incidentIdInput').value = q;
+    document.getElementById('trackButton').click();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Create account — WomenSafety</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #ffedf6, #fff0f4);
+      min-height:100vh; display:flex; align-items:center; justify-content:center; margin:0;
+    }
+    .card { width:420px; background:#fff; border-radius:12px; padding:24px; box-shadow:0 12px 30px rgba(255,120,150,0.08); }
+    h1 { color:#d81b60; margin:0 0 8px; text-align:center; }
+    p.lead { color:#666; text-align:center; margin:0 0 16px; }
+    .row { display:flex; gap:12px; }
+    input, select { width:100%; padding:12px; border-radius:8px; border:1.5px solid #ffd6e8; margin-bottom:10px; }
+    button { width:100%; padding:12px; border-radius:8px; border:none; background:#ff2f72; color:#fff; font-weight:700; cursor:pointer; }
+    .muted { font-size:13px; text-align:center; margin-top:12px; color:#888; }
+    .msg { margin-top:10px; font-weight:700; text-align:center; }
+    .msg.error{ color:#c0392b } .msg.success{ color:#138000 }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Create account</h1>
+    <p class="lead">Join WomenSafety — it's quick and free</p>
+<form method="POST" action="womensafetyportal/api/register_user.php"></form>
+<form id="registerForm">
+      <input type="text" name="name" placeholder="Full name" required />
+      <input type="email" name="email" placeholder="Email address" required />
+      <input type="tel" name="phone" placeholder="Phone (optional)" />
+      <input type="password" name="password" placeholder="Password (min 6 chars)" required minlength="6" />
+     
+      <!-- ADD THESE INSIDE <form id="registerForm"> — place them BEFORE the submit button -->
+<!-- Gender -->
+<label for="gender">Gender</label>
+<select name="gender" id="gender" required>
+  <option value="">Select gender</option>
+  <option value="Female">Female</option>
+  <option value="Male">Male</option>
+  <option value="Other">Other</option>
+</select>
+
+<!-- Age -->
+<label for="age">Age (optional)</label>
+<input type="number" id="age" name="age" min="1" max="150" placeholder="Age (optional)">
+
+<!-- Location / City -->
+<label for="location">Location / City</label>
+<input type="text" id="location" name="location" placeholder="City / Location">
+
+<!-- Address -->
+<div style="width: 100%; max-width: 400px; margin: 0 auto 15px auto;">
+    <label for="address" style="display: block; margin-bottom: 6px; font-weight: 500;">
+        Address (optional)
+    </label>
+
+    <textarea id="address" name="address"
+        placeholder="Enter your address"
+        style="
+            width: 100%;
+            height: 90px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+            box-sizing: border-box;
+            display: block;
+        "
+    ></textarea>
+</div>
+
+<!-- Date of Birth -->
+<label for="date_of_birth">Date of birth</label>
+<input type="date" id="date_of_birth" name="date_of_birth" placeholder="YYYY-MM-DD">
+
+
+      <button type="submit">Create account</button>
+      <div id="msg" class="msg"></div>
+    </form>
+
+    <p class="muted">Already have an account? <a href="/womensafetyportal/FRONTEND/login.html">Sign in</a></p>
+  </div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  msg.className = 'msg';
+  msg.textContent = 'Creating account...';
+
+  const fd = new FormData(e.target);
+
+  try {
+    const res = await fetch('/womensafetyportal/api/register_user.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin'
+    });
+
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch (err) {
+      console.error('Invalid response:', text);
+      msg.className = 'msg error';
+      msg.textContent = 'Server error (invalid response).';
+      return;
+    }
+
+    if (data.success) {
+      msg.className = 'msg success';
+      msg.textContent = 'Account created! You can now sign in.';
+      // optionally redirect to login after a pause
+      setTimeout(() => window.location.href = '/womensafetyportal/FRONTEND/login.html', 900);
+    } else {
+      msg.className = 'msg error';
+      msg.textContent = data.error || 'Failed to register';
+    }
+  } catch (err) {
+    console.error('Register failed', err);
+    msg.className = 'msg error';
+    msg.textContent = 'Network/server error';
+  }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // adapt selector if your form has an id, e.g. '#signinForm'
+  const form = document.querySelector('form') || document.getElementById('signinForm');
+  if (!form) return;
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    // update these selectors if your inputs have different names
+    const email = (form.querySelector('input[name="email"]') || {}).value || '';
+    const password = (form.querySelector('input[name="password"]') || {}).value || '';
+
+    if (!email || !password) {
+      alert('Enter email and password');
+      return;
+    }
+
+    try {
+      const res = await fetch('/womensafetyportal/api/login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin', // <- very important so PHP session cookie is stored
+        body: JSON.stringify({ email, password })
+      });
+
+      // handle non-JSON or network failures gracefully
+      const json = await res.json().catch(() => ({ success: false, error: 'Invalid server response' }));
+
+      if (!json.success) {
+        alert(json.error || 'Login failed');
+        return;
+      }
+
+      // optional: store name locally to show quick greeting
+      if (json.name) localStorage.setItem('ws_user_name', json.name);
+
+      // redirect to server-suggested frontend route or fallback
+      const redirect = json.redirect || '/womensafetyportal/main_home_page3.html';
+      window.location.href = redirect;
+
+    } catch (err) {
+      console.error('Login error', err);
+      alert('Server error — try again');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

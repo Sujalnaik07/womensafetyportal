@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Sign In - Women Safety Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8b7355 0%, #a89580 50%, #c4b5a0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Back Arrow */
+        .back-arrow {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #5c4a33;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .back-arrow:hover {
+            background: #6d5a3d;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Login Container */
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            border: 4px solid #8b7355;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #6d5a3d 0%, #8b7355 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 5px solid #ffd700;
+        }
+
+        .login-title {
+            font-size: 32px;
+            color: #5c4a33;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Security Notice */
+        .security-notice {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #e65100;
+        }
+
+        .security-notice strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Form Styles */
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #5c4a33;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c4b5a0;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #5c4a33;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #d32f2f;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #c4b5a0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 10px rgba(139, 115, 85, 0.2);
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            border: 2px solid #c4b5a0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-option:hover {
+            background: #f5f5f5;
+            border-color: #8b7355;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #8b7355;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .radio-option input[type="radio"]:checked {
+            accent-color: #5c4a33;
+        }
+
+        .radio-option.checked {
+            background: #f5f5f5;
+            border-color: #5c4a33;
+            font-weight: bold;
+        }
+
+        /* Police Station Radio Options */
+        .station-radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .station-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #c4b5a0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .station-option:hover {
+            background: #f5f5f5;
+            border-color: #8b7355;
+        }
+
+        .station-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #8b7355;
+        }
+
+        .station-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .station-option.checked {
+            background: #fff3e0;
+            border-color: #5c4a33;
+        }
+
+        /* Password Field */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #8b7355;
+            font-size: 18px;
+        }
+
+        /* Sign In Button */
+        .signin-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #6d5a3d 0%, #8b7355 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .signin-btn:hover {
+            background: linear-gradient(135deg, #5c4a33 0%, #6d5a3d 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .signin-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #c4b5a0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .login-footer p {
+            margin-bottom: 8px;
+        }
+
+        .emergency-contact {
+            color: #d32f2f;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+
+            .login-title {
+                font-size: 26px;
+            }
+
+            .back-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+
+            .radio-option {
+                min-width: 100%;
+            }
+        }
+
+        /* Grid Layout for Two Column Fields */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Arrow -->
+    <a href="main_home_page3.html" class="back-arrow" title="Back to Home">
+        ←
+    </a>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <!-- Header -->
+        <div class="login-header">
+            <div class="badge-logo">🛡️</div>
+            <h2 class="login-title">Police Sign In</h2>
+            <p class="login-subtitle">Authorized Personnel Only<br>Women Safety & Incident Management System</p>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="security-notice">
+            <strong>⚠️ Official Use Only</strong>
+            This portal is restricted to authorized police personnel. Unauthorized access is strictly prohibited and will be prosecuted under applicable laws.
+        </div>
+
+        <!-- Success Message -->
+       <div class="success-message" id="successMessage">
+            ✓ Login successful! Redirecting to dashboard...
+       </div>
+
+
+        <!-- Sign In Form -->
+        <form id="policeSigninForm">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">👤 Personal Information</h3>
+                
+                <div class="form-group">
+                    <label for="name">Full Name </label>
+                    <input type="text" id="name" name="name"  placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Official Email ID <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="example@police.gov.in">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender </span></label>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this, 'male')">
+                                <input type="radio" id="male" name="gender" value="male">
+                                <label for="male">Male</label>
+                            </div>
+                            <div class="radio-option" onclick="selectRadio(this, 'female')">
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female">Female</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth </label>
+                        <input type="date" id="dob" name="dob">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Official Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">🎖️ Official Information</h3>
+                
+                <div class="form-group">
+                    <label for="rank">Rank </label>
+                    <select id="rank" name="rank">
+                        <option value="">-- Select Rank --</option>
+                        <option value="constable">Constable</option>
+                        <option value="head-constable">Head Constable</option>
+                        <option value="asi">Assistant Sub-Inspector (ASI)</option>
+                        <option value="si">Sub-Inspector (SI)</option>
+                        <option value="inspector">Inspector</option>
+                        <option value="dsp">Deputy Superintendent of Police (DSP)</option>
+                        <option value="sp">Superintendent of Police (SP)</option>
+                        <option value="dig">Deputy Inspector General (DIG)</option>
+                        <option value="ig">Inspector General (IG)</option>
+                        <option value="dgp">Director General of Police (DGP)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Police Station Location </label>
+                    <div class="station-radio-group">
+                        <div class="station-option" onclick="selectStation(this, 'vasco')">
+                            <input type="radio" id="vasco" name="station" value="vasco">
+                            <label for="vasco">📍 Vasco Police Station</label>
+                        </div>
+                        <div class="station-option" onclick="selectStation(this, 'verna')">
+                            <input type="radio" id="verna" name="station" value="verna">
+                            <label for="verna">📍 Verna Police Station</label>
+                        </div>
+                        <div class="station-option" onclick="selectStation(this, 'sada')">
+                            <input type="radio" id="sada" name="station" value="sada">
+                            <label for="sada">📍 Sada Police Station</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Section -->
+            <div class="form-section">
+                <h3 class="section-title">🔒 Security</h3>
+                
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" required placeholder="Create a strong password" minlength="8">
+                        <span class="password-toggle" id="passwordToggle">👁️</span>
+                    </div>
+                    <small style="color: #666; font-size: 12px;">Password must be at least 8 characters long</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Re-enter your password" minlength="8">
+                        <span class="password-toggle" id="confirmPasswordToggle">👁️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sign In Button -->
+            <button type="submit" class="signin-btn">🔐 Sign In</button>
+        </form>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p>Police Control Room - Women Safety Division</p>
+            <p>Govt. of India | Ministry of Home Affairs</p>
+            <p class="emergency-contact">Emergency: 100 | Cyber Crime: 1930</p>
+        </div>
+    </div>
+
+    <script>
+        // Radio Button Selection Helper (Gender)
+        function selectRadio(element, id) {
+            // Remove checked class from all
+            const radioOptions = element.parentElement.querySelectorAll('.radio-option');
+            radioOptions.forEach(opt => opt.classList.remove('checked'));
+            
+            // Add checked class to selected
+            element.classList.add('checked');
+            
+            // Check the radio button
+            document.getElementById(id).checked = true;
+        }
+
+        // Station Selection Helper
+        function selectStation(element, id) {
+            // Remove checked class from all stations
+            const stationOptions = document.querySelectorAll('.station-option');
+            stationOptions.forEach(opt => opt.classList.remove('checked'));
+            
+            // Add checked class to selected
+            element.classList.add('checked');
+            
+            // Check the radio button
+            document.getElementById(id).checked = true;
+        }
+
+        // Password Toggle for Password Field
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.getElementById('passwordToggle');
+
+        passwordToggle.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.textContent = '👁️';
+            }
+        });
+
+        // Password Toggle for Confirm Password Field
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
+
+        confirmPasswordToggle.addEventListener('click', function() {
+            if (confirmPasswordInput.type === 'password') {
+                confirmPasswordInput.type = 'text';
+                confirmPasswordToggle.textContent = '🙈';
+            } else {
+                confirmPasswordInput.type = 'password';
+                confirmPasswordToggle.textContent = '👁️';
+            }
+        });
+
+        // Form Submission
+        // Form Submission (REAL LOGIN)
+const policeSigninForm = document.getElementById('policeSigninForm');
+const successMessage = document.getElementById('successMessage');
+
+policeSigninForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (password !== confirmPassword) {
+        alert('Passwords do not match! Please check and try again.');
+        return;
+    }
+
+    const email = document.getElementById('email').value;
+
+    // Only email + password are needed for login
+    const fd = new FormData();
+    fd.append('email', email);
+    fd.append('password', password);
+
+    try {
+        const res = await fetch('/womensafetyportal/api/login.php', {
+            method: 'POST',
+            body: fd,
+            credentials: 'same-origin' // important for session cookie
+        });
+
+        const text = await res.text();
+        let data;
+        try {
+            data = JSON.parse(text);
+        } catch (err) {
+            console.error('Invalid JSON from login.php:', text);
+            alert('Server error: invalid response from login.');
+            return;
+        }
+
+        console.log('Police login response:', data);
+
+        if (!data.success) {
+            alert('Login failed: ' + (data.error || 'Invalid credentials'));
+            return;
+        }
+
+        // ✅ Only allow police (or admin) into this page
+        if (data.role !== 'police' && data.role !== 'admin') {
+            alert('This account is not authorized for the police dashboard.');
+            return;
+        }
+
+        // Show success & redirect
+        successMessage.textContent = '✓ Login successful! Redirecting to dashboard...';
+        successMessage.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => {
+            window.location.href = 'police-dashboard.html';
+        }, 1500);
+
+    } catch (err) {
+        console.error('Network / server error during police login:', err);
+        alert('Network or server error. Please try again.');
+    }
+});
+
+        // Email validation
+        const emailInput = document.getElementById('email');
+        emailInput.addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value) && this.value !== '') {
+                this.style.borderColor = '#d32f2f';
+            } else {
+                this.style.borderColor = '#c4b5a0';
+            }
+        });
+
+        // Date of Birth validation (must be 18+)
+        const dobInput = document.getElementById('dob');
+        dobInput.addEventListener('change', function() {
+            const today = new Date();
+            const birthDate = new Date(this.value);
+            const age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 18) {
+                alert('You must be at least 18 years old to register as police personnel.');
+                this.value = '';
+            }
+        });
+
+        // Password strength indicator
+        passwordInput.addEventListener('input', function() {
+            if (this.value.length > 0 && this.value.length < 8) {
+                this.style.borderColor = '#ff9800';
+            } else if (this.value.length >= 8) {
+                this.style.borderColor = '#4caf50';
+            } else {
+                this.style.borderColor = '#c4b5a0';
+            }
+        });
+    </script>
+</body>
+</html>
